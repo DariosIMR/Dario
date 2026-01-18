@@ -1,0 +1,39 @@
+here<!DOCTYPE html>
+<html>
+<head>
+  <title>Register</title>
+</head>
+<body>
+
+<h2>Register</h2>
+
+<input type="text" id="username" placeholder="Username"><br><br>
+<input type="email" id="email" placeholder="Email"><br><br>
+<input type="password" id="password" placeholder="Password"><br><br>
+
+<p id="msg"></p>
+
+<button onclick="register()">Register</button>
+
+<script>
+  function register() {
+    let username = document.getElementById("username").value;
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+    let msg = document.getElementById("msg");
+
+    if (username === "" || email === "" || password === "") {
+      msg.innerHTML = "Uzuza fields zose";
+      msg.style.color = "red";
+    } else if (password.length < 6) {
+      msg.innerHTML = "Password igomba kuba nibura characters 6";
+      msg.style.color = "orange";
+    } else {
+      msg.innerHTML = "Registration successful";
+      msg.style.color = "green";
+    }
+  }
+</script>
+
+</body>
+</html>
